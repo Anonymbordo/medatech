@@ -291,7 +291,7 @@ nav a.cta{border:1px solid currentColor;padding:0 16px;border-radius:99px}
 
 <style>
 #paketler{padding:clamp(64px,12vh,140px) 0;border-top:1px solid var(--line)}
-.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:84px 28px;margin-top:110px}
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:84px 28px;margin-top:110px}
 .set{position:relative;display:flex;flex-direction:column;gap:18px}
 .set .ant{position:absolute;left:50%;top:-44px;width:0;height:0}
 .set .ant::before,.set .ant::after{content:"";position:absolute;bottom:0;width:2px;height:52px;background:linear-gradient(#9a9993,#3d3d3a);border-radius:2px;transform-origin:bottom}
@@ -299,7 +299,7 @@ nav a.cta{border:1px solid currentColor;padding:0 16px;border-radius:99px}
 .set .ant::after{transform:rotate(24deg);height:44px}
 .cab{position:relative;display:grid;grid-template-columns:1fr 62px;gap:14px;background:linear-gradient(160deg,#2c2c2a,#171716 60%,#121211);border:1px solid #33332f;border-radius:26px;padding:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 24px 50px -24px rgba(0,0,0,.9)}
 .cab::before{content:"";position:absolute;left:50%;top:-12px;width:64px;height:12px;margin-left:-32px;background:#1d1d1b;border:1px solid #33332f;border-bottom:0;border-radius:12px 12px 0 0}
-.scr{position:relative;border-radius:22px/26px;padding:7px;background:#0b0b0a;box-shadow:inset 0 0 0 1px #000,inset 0 2px 8px rgba(0,0,0,.9)}
+.scr{container-type:inline-size;position:relative;border-radius:22px/26px;padding:7px;background:#0b0b0a;box-shadow:inset 0 0 0 1px #000,inset 0 2px 8px rgba(0,0,0,.9)}
 .glass{position:relative;overflow:hidden;border-radius:22px/30px;min-height:250px;padding:20px 22px 22px;display:grid;grid-template-columns:1.05fr 1fr;column-gap:22px;align-content:start;background:radial-gradient(ellipse at 50% 45%,#13200f 0%,#0a1108 55%,#050705 100%);color:#d8e9cc;transform-origin:center;transition:filter .3s}
 .glass::before{content:"";position:absolute;inset:-50%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.07;animation:snowmv .5s steps(4) infinite;pointer-events:none}
 .glass::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 2px,transparent 2px 4px),radial-gradient(ellipse at 30% 12%,rgba(255,255,255,.09),transparent 40%),radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.65));pointer-events:none}
@@ -334,6 +334,7 @@ nav a.cta{border:1px solid currentColor;padding:0 16px;border-radius:99px}
 @keyframes tvon{0%{transform:scale(1,.006);filter:brightness(3)}45%{transform:scale(1,.006);filter:brightness(3)}70%{transform:scale(1,1.04);filter:brightness(1.8)}100%{transform:scale(1,1);filter:brightness(1)}}
 @keyframes tvtxt{from{opacity:0}to{opacity:1}}
 .note{margin-top:28px}
+@container (max-width:440px){.glass{grid-template-columns:1fr;min-height:330px}.glass ul{grid-column:1;grid-row:auto;margin-top:12px}}
 @media (prefers-reduced-motion:reduce){#paketler.pre .glass{transform:none;filter:none}#paketler.pre .glass>*{opacity:1}}
 </style>
 <section id="paketler"><div class="w">
