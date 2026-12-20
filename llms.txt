@@ -28,5 +28,6 @@
 - Teslimde kaynak kod ve dosyalar müşteriye aittir.
 
 ## Sayfalar
+- [Yapay zekâ agent’ı yaptırmak: SaaS ürünleri için agent geliştirme, fiyatlar ve SSS](https://www.medatechai.com/yapay-zeka-agenti-yaptirmak/)
 - [Ana sayfa](https://www.medatechai.com/)
 - [Yapay zekâ projesi yaptırmak: süreç, süre, fiyat ve firma seçimi](https://www.medatechai.com/yapay-zeka-projesi-yaptirmak/)
