@@ -291,28 +291,113 @@ nav a.cta{border:1px solid currentColor;padding:0 16px;border-radius:99px}
 
 <style>
 #paketler{padding:clamp(64px,12vh,140px) 0;border-top:1px solid var(--line)}
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.plan{border:1px solid var(--line);border-radius:16px;padding:26px 24px;background:var(--panel);display:flex;flex-direction:column;gap:12px}
-.plan.hi{border-color:var(--glow)}
-.plan .dot{font-size:22px;color:var(--glow)}
-.plan h3{font-size:26px;font-weight:400}
-.plan .price{font:300 clamp(30px,3.4vw,40px)/1 Geist,sans-serif;letter-spacing:-.03em}
-.plan .price small{display:block;margin-top:8px;font:500 13px "Geist Mono",monospace;color:var(--dim);letter-spacing:0}
-.plan ul{margin:0;padding-left:18px;color:#b4b3ad;font-size:15px}
-.plan li{margin:6px 0}
-.plan .btn{margin-top:auto}
-.note{margin-top:18px}
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(262px,1fr));gap:56px 22px;margin-top:64px}
+.set{position:relative;display:flex;flex-direction:column;gap:18px}
+.set .ant{position:absolute;left:50%;top:-44px;width:0;height:0}
+.set .ant::before,.set .ant::after{content:"";position:absolute;bottom:0;width:2px;height:52px;background:linear-gradient(#9a9993,#3d3d3a);border-radius:2px;transform-origin:bottom}
+.set .ant::before{transform:rotate(-28deg)}
+.set .ant::after{transform:rotate(24deg);height:44px}
+.cab{position:relative;background:linear-gradient(160deg,#2c2c2a,#171716 60%,#121211);border:1px solid #33332f;border-radius:26px;padding:16px 16px 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 24px 50px -24px rgba(0,0,0,.9)}
+.cab::before{content:"";position:absolute;left:50%;top:-12px;width:64px;height:12px;margin-left:-32px;background:#1d1d1b;border:1px solid #33332f;border-bottom:0;border-radius:12px 12px 0 0}
+.scr{position:relative;border-radius:22px/26px;padding:7px;background:#0b0b0a;box-shadow:inset 0 0 0 1px #000,inset 0 2px 8px rgba(0,0,0,.9)}
+.glass{position:relative;overflow:hidden;border-radius:18px/22px;min-height:340px;padding:20px 20px 22px;background:radial-gradient(ellipse at 50% 45%,#13200f 0%,#0a1108 55%,#050705 100%);color:#d8e9cc;transform-origin:center;transition:filter .3s}
+.glass::before{content:"";position:absolute;inset:-50%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.07;animation:snowmv .5s steps(4) infinite;pointer-events:none}
+.glass::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 2px,transparent 2px 4px),radial-gradient(ellipse at 30% 12%,rgba(255,255,255,.09),transparent 40%),radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.65));pointer-events:none}
+@keyframes snowmv{0%{transform:translate(0,0)}25%{transform:translate(-8%,5%)}50%{transform:translate(6%,-7%)}75%{transform:translate(-4%,9%)}}
+.glass>*{position:relative;z-index:1}
+.ch{display:flex;justify-content:space-between;font:500 12px "Geist Mono",monospace;letter-spacing:.08em;color:#8fb57a}
+.live{color:#ff6b5b;text-shadow:0 0 8px rgba(255,107,91,.6);animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+.glass h3{font-size:25px;font-weight:400;margin:18px 0 6px;color:#ecf5e4}
+.glass .price{font:900 clamp(30px,3vw,38px)/1.05 Doto,monospace;color:var(--glow);text-shadow:0 0 14px rgba(185,242,140,.45);letter-spacing:.01em}
+.glass .price small{display:block;margin-top:8px;font:500 12px "Geist Mono",monospace;color:#8fb57a;text-shadow:none;letter-spacing:.04em}
+.who{margin:14px 0 10px;font-size:15px;color:#c6d6bb}
+.glass ul{margin:0;padding-left:16px;font-size:14px;color:#a9bc9c}
+.glass li{margin:5px 0}
+.panel{display:flex;align-items:center;gap:10px;height:46px;padding:0 6px}
+.grill{flex:1;height:16px;border-radius:4px;background:repeating-linear-gradient(90deg,#0c0c0b 0 3px,#262624 3px 6px)}
+.brand{font:500 10px "Geist Mono",monospace;letter-spacing:.2em;color:#6d6c67}
+.knob{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8a8984,#2b2b29 70%);box-shadow:0 1px 2px #000}
+.set.hi .cab{border-color:rgba(185,242,140,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(185,242,140,.15),0 24px 60px -20px rgba(185,242,140,.18)}
+.set .btn{justify-self:auto;align-self:flex-start}
+.set:hover .glass{filter:brightness(1.15)}
+#paketler.pre .glass{transform:scale(1,.006);filter:brightness(3)}
+#paketler.pre .glass>*{opacity:0}
+#paketler.on .glass{animation:tvon .7s cubic-bezier(.2,.8,.2,1) both}
+#paketler.on .glass>*{animation:tvtxt .4s .55s both}
+#paketler.on .set:nth-child(2) .glass{animation-delay:0.12s}#paketler.on .set:nth-child(2) .glass>*{animation-delay:0.67s}
+#paketler.on .set:nth-child(3) .glass{animation-delay:0.24s}#paketler.on .set:nth-child(3) .glass>*{animation-delay:0.79s}
+#paketler.on .set:nth-child(4) .glass{animation-delay:0.36s}#paketler.on .set:nth-child(4) .glass>*{animation-delay:0.91s}
+@keyframes tvon{0%{transform:scale(1,.006);filter:brightness(3)}45%{transform:scale(1,.006);filter:brightness(3)}70%{transform:scale(1,1.04);filter:brightness(1.8)}100%{transform:scale(1,1);filter:brightness(1)}}
+@keyframes tvtxt{from{opacity:0}to{opacity:1}}
+.note{margin-top:28px}
+@media (prefers-reduced-motion:reduce){#paketler.pre .glass{transform:none;filter:none}#paketler.pre .glass>*{opacity:1}}
 </style>
 <section id="paketler"><div class="w">
-<div class="head"><h2>Paketler ve fiyatlar</h2><p>Küçük işletmeden büyüyen ekibe. Her işte önce yazılı teslim listesi gelir; fiyat orada kesinleşir.</p></div>
-<div class="plans">
-<div class="plan"><div class="dot">01</div><h3>Başlangıç</h3><div class="price">30.000 TL’den <small>tek seferlik</small></div><p>Küçük işletmeler için ilk adım.</p><ul><li>Mobil uyumlu, WhatsApp ve harita bağlantılı site</li><li>ya da sık sorulan sorulara cevap veren yapay zekâ sohbet asistanı</li><li>Yaklaşık 2–3 hafta</li></ul><a class="btn ghost" href="#iletisim">Başlayalım</a></div>
-<div class="plan"><div class="dot">02</div><h3>Marka ve sosyal</h3><div class="price">60.000 TL <small>tek seferlik</small></div><p>Yeni açılan ya da yenilenen işletmeler için.</p><ul><li>Logo ve marka kılavuzu</li><li>Menü ve QR menü</li><li>5 sayfalık site, 4 Reels, 9 gönderi şablonu</li><li>Yaklaşık 21 iş günü</li></ul><a class="btn ghost" href="#iletisim">Paketi isteyin</a></div>
-<div class="plan hi"><div class="dot">03</div><h3>Yapay zekâ ekibi</h3><div class="price">100.000 TL <small>/ ay</small></div><p>Sürekli geliştirme isteyen şirket ve girişimler için.</p><ul><li>Yapay zekâ MVP, SaaS ve entegrasyonlar</li><li>LLM / RAG asistanı, görüntü işleme, otomasyon</li><li>Haftalık demo, aylık yol haritası</li><li>Aylık iptal, kaynak kod sizin</li></ul><a class="btn" href="#iletisim">Görüşelim</a></div>
-<div class="plan"><div class="dot">04</div><h3>Kurumsal proje</h3><div class="price">Teklifle <small>24 saatte yazılı</small></div><p>Kurum içi modeller ve büyük kapsamlı işler için.</p><ul><li>Kendi sunucunuzda çalışan modeller</li><li>Model eğitimi ve MLOps</li><li>Kalem kalem kapsam, süre ve fiyat</li></ul><a class="btn ghost" href="#iletisim">Teklif isteyin</a></div>
+<div class="head"><h2>Paketler ve fiyatlar</h2><p>Kanalınızı seçin. Her işte önce yazılı teslim listesi gelir; fiyat orada kesinleşir.</p></div>
+<div class="sets">
+<article class="set">
+<div class="ant" aria-hidden="true"></div>
+<div class="cab">
+<div class="scr"><div class="glass">
+<div class="ch"><span>KANAL 01</span></div>
+<h3>Başlangıç</h3>
+<div class="price">30.000 TL’den<small>tek seferlik</small></div>
+<p class="who">Küçük işletmeler için ilk adım.</p>
+<ul><li>Mobil uyumlu, WhatsApp ve harita bağlantılı site</li><li>ya da sık sorulan soruları cevaplayan yapay zekâ asistanı</li><li>Yaklaşık 2–3 hafta</li></ul>
+</div></div>
+<div class="panel"><div class="grill" aria-hidden="true"></div><span class="brand">MEDATECH</span><span class="knob" aria-hidden="true"></span><span class="knob" aria-hidden="true"></span></div>
+</div>
+<a class="btn ghost" href="#iletisim">Başlayalım</a>
+</article>
+<article class="set">
+<div class="ant" aria-hidden="true"></div>
+<div class="cab">
+<div class="scr"><div class="glass">
+<div class="ch"><span>KANAL 02</span></div>
+<h3>Marka ve sosyal</h3>
+<div class="price">60.000 TL<small>tek seferlik</small></div>
+<p class="who">Yeni açılan ya da yenilenen işletmeler için.</p>
+<ul><li>Logo, marka kılavuzu, menü ve QR menü</li><li>5 sayfalık site, 4 Reels, 9 gönderi şablonu</li><li>Yaklaşık 21 iş günü</li></ul>
+</div></div>
+<div class="panel"><div class="grill" aria-hidden="true"></div><span class="brand">MEDATECH</span><span class="knob" aria-hidden="true"></span><span class="knob" aria-hidden="true"></span></div>
+</div>
+<a class="btn ghost" href="#iletisim">Paketi isteyin</a>
+</article>
+<article class="set hi">
+<div class="ant" aria-hidden="true"></div>
+<div class="cab">
+<div class="scr"><div class="glass">
+<div class="ch"><span>KANAL 03</span><span class="live">● CANLI</span></div>
+<h3>Yapay zekâ ekibi</h3>
+<div class="price">100.000 TL<small>/ ay</small></div>
+<p class="who">Sürekli geliştirme isteyen şirket ve girişimler için.</p>
+<ul><li>Yapay zekâ MVP, SaaS ve entegrasyonlar</li><li>LLM / RAG asistanı, görüntü işleme, otomasyon</li><li>Haftalık demo, aylık iptal, kaynak kod sizin</li></ul>
+</div></div>
+<div class="panel"><div class="grill" aria-hidden="true"></div><span class="brand">MEDATECH</span><span class="knob" aria-hidden="true"></span><span class="knob" aria-hidden="true"></span></div>
+</div>
+<a class="btn" href="#iletisim">Görüşelim</a>
+</article>
+<article class="set">
+<div class="ant" aria-hidden="true"></div>
+<div class="cab">
+<div class="scr"><div class="glass">
+<div class="ch"><span>KANAL 04</span></div>
+<h3>Kurumsal proje</h3>
+<div class="price">Teklifle<small>24 saatte yazılı</small></div>
+<p class="who">Kurum içi modeller ve büyük kapsamlı işler için.</p>
+<ul><li>Kendi sunucunuzda çalışan modeller</li><li>Model eğitimi ve MLOps</li><li>Kalem kalem kapsam, süre ve fiyat</li></ul>
+</div></div>
+<div class="panel"><div class="grill" aria-hidden="true"></div><span class="brand">MEDATECH</span><span class="knob" aria-hidden="true"></span><span class="knob" aria-hidden="true"></span></div>
+</div>
+<a class="btn ghost" href="#iletisim">Teklif isteyin</a>
+</article>
 </div>
 <p class="tag note">Fiyatlar KDV hariçtir. Kapsam değişirse fiyat teslim listesinde yeniden yazılır.</p>
 </div></section>
+<script>
+(function(){var s=document.getElementById('paketler');if(!s||!('IntersectionObserver' in window))return;s.classList.add('pre');var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){s.classList.remove('pre');s.classList.add('on');o.disconnect()}},{threshold:.2});o.observe(s)})();
+</script>
 
 <style>
 #surec{padding:clamp(64px,12vh,140px) 0;border-top:1px solid var(--line)}
