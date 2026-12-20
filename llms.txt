@@ -8,6 +8,12 @@
 - Otomasyon ve iç araçlar: tekrarlayan raporlar, API bağlantıları, bildirimler.
 - Marka ve sosyal medya paketi: logo, menü ve QR menü, 5 sayfalık site, 4 Reels ve 9 gönderi şablonu; yaklaşık 21 iş günü.
 
+## Paketler ve fiyatlar (KDV hariç)
+- Başlangıç (küçük işletmeler): 30.000 TL’den, tek seferlik. Mobil site ya da sık sorulan sorulara cevap veren yapay zekâ sohbet asistanı, yaklaşık 2–3 hafta.
+- Marka ve sosyal: 60.000 TL, tek seferlik. Logo, menü ve QR menü, 5 sayfalık site, 4 Reels, 9 gönderi şablonu, yaklaşık 21 iş günü.
+- Yapay zekâ ekibi: aylık 100.000 TL. Yapay zekâ MVP, SaaS, LLM / RAG asistanı, görüntü işleme, otomasyon; haftalık demo, aylık iptal.
+- Kurumsal proje: teklifle, 24 saat içinde yazılı.
+
 ## Seçili işler
 - [MikroKurs](https://mikrokurs.com/): LGS hazırlığı için panelli, ödeme sistemli eğitim platformu.
 - PARHAD: paramedik derneği için kurumsal site ve belgelerden yanıt veren sohbet asistanı.
