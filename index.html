@@ -290,7 +290,47 @@ nav a.cta{border:1px solid currentColor;padding:0 16px;border-radius:99px}
 
 
 <style>
-#paketler{padding:clamp(64px,12vh,140px) 0;border-top:1px solid var(--line)}
+#giris{display:none;position:relative;height:430vh;background:#000}
+#giris.js{display:block}
+#giris .st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+#giris canvas{position:absolute;inset:0;width:100%;height:100%;display:block;transform-origin:50% 57%;will-change:transform}
+#giris .st::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle,rgba(0,0,0,.55) 1px,transparent 1.6px) 0 0/3px 3px,repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+#giris .st::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.6))}
+#giris .fade{position:absolute;inset:0;z-index:4;background:var(--bg);opacity:0;pointer-events:none}
+#giris .cap{position:absolute;z-index:3;left:0;right:0;bottom:clamp(40px,10vh,96px);text-align:center;pointer-events:none}
+#giris .cap .tag{color:#a9c89a}
+#giris .cap b{display:block;margin-top:12px;font:300 clamp(40px,7vw,96px)/1 Geist,sans-serif;letter-spacing:-.04em;color:var(--ink)}
+#giris .cap b em{font-family:"Instrument Serif",serif;font-weight:400}
+#giris .hint{display:block;margin-top:18px;font:500 12px "Geist Mono",monospace;letter-spacing:.14em;color:var(--dim)}
+#giris .bar{position:absolute;z-index:3;left:0;bottom:0;height:2px;width:100%;background:var(--glow);transform-origin:0 50%;transform:scaleX(0);opacity:.7}
+</style>
+<div id="giris" aria-hidden="true">
+<div class="st"><canvas></canvas><div class="cap"><span class="tag">[ Paketler ]</span><b>İçeri <em>buyurun.</em></b><span class="hint">KAYDIRIN ↓</span></div><div class="bar"></div><div class="fade"></div></div>
+</div>
+<script>
+(function(){
+var g=document.getElementById('giris');
+if(!g||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+g.classList.add('js');
+var mob=matchMedia('(max-width:720px)').matches,N=mob?96:192,dir=mob?'giris/m/':'giris/d/';
+var cv=g.querySelector('canvas'),cx=cv.getContext('2d'),cap=g.querySelector('.cap'),fade=g.querySelector('.fade'),bar=g.querySelector('.bar');
+var fr=new Array(N),ok=new Array(N),started=false,last=-1,tick=false;
+function src(i){return dir+String(i+1).padStart(3,'0')+'.webp'}
+function load(i){if(fr[i])return;var im=new Image();im.decoding='async';im.onload=function(){ok[i]=1;if(i===want())draw(true)};im.src=src(i);fr[i]=im}
+function start(){if(started)return;started=true;load(0);var order=[];for(var step=32;step>=1;step=step>>1)for(var i=0;i<N;i+=step)if(order.indexOf(i)<0)order.push(i);var k=0;(function next(){var b=0;while(k<order.length&&b<6){load(order[k++]);b++}if(k<order.length)setTimeout(next,60)})()}
+function size(){var d=Math.min(devicePixelRatio||1,1.5);cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.clientHeight*d);last=-1;draw(true)}
+function prog(){var r=g.getBoundingClientRect(),t=g.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/t))}
+function want(){return Math.round(Math.min(prog()/.8,1)*(N-1))}
+function draw(force){var i=want(),j=i;while(j>0&&!ok[j])j--;if(!ok[j]){for(j=i;j<N&&!ok[j];j++);if(j>=N)return}if(!force&&j===last)return;last=j;var im=fr[j],W=cv.width,H=cv.height,s=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h)}
+function upd(){tick=false;var p=prog(),z=Math.max(0,(p-.8)/.2);cap.style.opacity=Math.max(0,1-p*7);bar.style.transform='scaleX('+p+')';cv.style.transform='scale('+(1+z*z*1.8)+')';fade.style.opacity=Math.min(1,z*1.15);draw()}
+new IntersectionObserver(function(e){if(e[0].isIntersecting)start()},{rootMargin:'150% 0px'}).observe(g);
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+addEventListener('resize',size);size();upd();
+})();
+</script>
+
+<style>
+#paketler{padding:clamp(48px,9vh,110px) 0}
 .mons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:40px 28px;margin-top:48px}
 .mon{display:flex;flex-direction:column}
 .frame{position:relative;aspect-ratio:1923/1384;container-type:inline-size}
