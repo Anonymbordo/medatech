@@ -10,6 +10,11 @@
 - Otomasyon ve iç araçlar: tekrarlayan raporlar, API bağlantıları, bildirimler.
 - Marka ve sosyal medya paketi: logo, menü ve QR menü, 5 sayfalık site, 4 Reels ve 9 gönderi şablonu; yaklaşık 21 iş günü.
 
+## Agent yaklaşımı
+- Agent = model + harness. Harness; bağlam, araçlar (tool calling, MCP), adım döngüsü, doğrulama, bütçe ve yetki katmanıdır.
+- Modelin sınırlarını harness ile kapatırız: kaynak zorunluluğu, hesapların koda yaptırılması, gereksinim kaydı, şema ve risk anında doğrulayıcı, bütçe kontrolü, insan onayı ve eylem kaydı.
+- Her katmanın katkısı, o katman çıkarılmış hâliyle karşılaştırılarak ölçülür; modeli büyütmek son çaredir.
+
 ## Paketler ve fiyatlar (KDV hariç)
 - Başlangıç (küçük işletmeler): 30.000 TL’den, tek seferlik. Mobil site ya da sık sorulan sorulara cevap veren yapay zekâ sohbet asistanı, yaklaşık 2–3 hafta.
 - Marka ve sosyal: 60.000 TL, tek seferlik. Logo, menü ve QR menü, 5 sayfalık site, 4 Reels, 9 gönderi şablonu, yaklaşık 21 iş günü.
