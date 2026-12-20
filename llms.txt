@@ -1,0 +1,22 @@
+# MedaTech Engineering
+
+> Yapay zekâ mühendisliği kökenli, Ankara merkezli yazılım, yapay zekâ ve marka stüdyosu. Web uygulamaları ve SaaS geliştirir, yapay zekâ entegrasyonu ve otomasyon kurar; işletmelere logo, menü, web sitesi ve sosyal medya içeriği hazırlar. Türkçe ve İngilizce çalışır. İletişim: murathandede@medatechai.com
+
+## Hizmetler
+- Web uygulaması ve SaaS: yönetim panelleri, müşteri portalları, rol tabanlı akışlar, ödeme ve abonelik.
+- Yapay zekâ mühendisliği projeleri: bilgisayarlı görü (tespit, sayım, kalite kontrol), LLM ve RAG asistanları, model eğitimi ve değerlendirmesi, kurum içi sunucuda çalışan modeller, MLOps.
+- Otomasyon ve iç araçlar: tekrarlayan raporlar, API bağlantıları, bildirimler.
+- Marka ve sosyal medya paketi: logo, menü ve QR menü, 5 sayfalık site, 4 Reels ve 9 gönderi şablonu; yaklaşık 21 iş günü.
+
+## Seçili işler
+- [MikroKurs](https://mikrokurs.com/): LGS hazırlığı için panelli, ödeme sistemli eğitim platformu.
+- PARHAD: paramedik derneği için kurumsal site ve belgelerden yanıt veren sohbet asistanı.
+- YOL / LAB: otonom sürüş literatürünü anlatan etkileşimli eğitim uygulaması.
+- [Günlük İş Planı](https://github.com/Anonymbordo/gunluk-is-plani): Türkçe e-postaları günlük plana çeviren prototip.
+
+## Çalışma şekli
+- İlk görüşmeden sonra 24 saat içinde kalem kalem kapsam, süre ve fiyat içeren teslim listesi.
+- Teslimde kaynak kod ve dosyalar müşteriye aittir.
+
+## Sayfalar
+- [Ana sayfa](https://www.medatechai.com/)
