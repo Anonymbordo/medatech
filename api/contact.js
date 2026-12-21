@@ -27,25 +27,30 @@ export default async function handler(req, res) {
 
   const key = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO || 'murathandede@medatechai.com';
-  const from = process.env.CONTACT_FROM || 'MedaTech Form <onboarding@resend.dev>';
+  const froms = [process.env.CONTACT_FROM || 'MedaTech Form <form@medatechai.com>', 'MedaTech Form <onboarding@resend.dev>'];
+  const when = new Date(lead.receivedAt).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', dateStyle: 'long', timeStyle: 'short' });
 
   if (key) {
-    try {
-      const r = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          from,
-          to: [to],
-          reply_to: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email) ? lead.email : undefined,
-          subject: `Yeni proje talebi: ${lead.name} (${lead.projectType})`,
-          text: `Ad: ${lead.name}\nE-posta: ${lead.email}\nProje türü: ${lead.projectType}\nZaman: ${lead.receivedAt}\n\n${lead.message}`,
-          html: `<p><b>Ad:</b> ${esc(lead.name)}<br><b>E-posta:</b> ${esc(lead.email)}<br><b>Proje türü:</b> ${esc(lead.projectType)}<br><b>Zaman:</b> ${esc(lead.receivedAt)}</p><p style="white-space:pre-wrap">${esc(lead.message)}</p>`
-        })
-      });
-      if (!r.ok) console.error('[contact] resend failed', r.status, await r.text());
-    } catch (e) {
-      console.error('[contact] resend error', e && e.message);
+    const replyTo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email) ? lead.email : undefined;
+    for (const from of froms) {
+      try {
+        const r = await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            from,
+            to: [to],
+            reply_to: replyTo,
+            subject: `Yeni proje talebi: ${lead.name} (${lead.projectType})`,
+            text: `Ad: ${lead.name}\nE-posta: ${lead.email}\nProje türü: ${lead.projectType}\nZaman: ${when}\n\n${lead.message}`,
+            html: `<p><b>Ad:</b> ${esc(lead.name)}<br><b>E-posta:</b> ${esc(lead.email)}<br><b>Proje türü:</b> ${esc(lead.projectType)}<br><b>Zaman:</b> ${esc(when)}</p><p style="white-space:pre-wrap">${esc(lead.message)}</p>`
+          })
+        });
+        if (r.ok) break;
+        console.error('[contact] resend failed', from, r.status, await r.text());
+      } catch (e) {
+        console.error('[contact] resend error', from, e && e.message);
+      }
     }
   }
 
