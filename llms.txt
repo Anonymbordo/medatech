@@ -3,6 +3,7 @@
 > Yapay zekâ mühendisliği kökenli, Türkiye genelinde uzaktan çalışan yazılım, yapay zekâ ve marka stüdyosu. Web uygulamaları ve SaaS geliştirir, yapay zekâ entegrasyonu ve otomasyon kurar; işletmelere logo, menü, web sitesi ve sosyal medya içeriği hazırlar. Türkçe ve İngilizce çalışır. İletişim: murathandede@medatechai.com
 
 ## Hizmetler
+- Yapay zekâ mühendisliği hizmetleri: yapay zekâ danışmanlığı, yapay zekâ entegrasyonu, AI agent ve kurumsal yapay zekâ ajanı geliştirme, LLM entegrasyonu, RAG asistanları, chatbot, Türkçe doğal dil işleme, bilgisayarlı görü, OCR ve belge işleme, sesli asistan, makine öğrenmesi ve tahmin, model eğitimi ve ince ayar, MLOps, kurum içi (on-premise) yapay zekâ.
 - Yapay zekâ agent'ları: araç çağırma ve MCP ile CRM, ERP, e-posta ve veritabanına bağlanan, çok adımlı işleri yürüten agent'lar; çok agent'lı sistemler; tarayıcı kullanan agent'lar; insan onayı, yetki sınırları ve eylem kayıtları.
 - Belge zekâsı ve sesli asistanlar: fatura, irsaliye ve sözleşmeden alan çıkarma; Türkçe konuşan sesli agent'lar.
 - Web uygulaması ve SaaS: yönetim panelleri, müşteri portalları, rol tabanlı akışlar, ödeme ve abonelik.
