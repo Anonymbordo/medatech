@@ -1,6 +1,6 @@
 # MedaTech Engineering
 
-> Yapay zekâ mühendisliği kökenli, Türkiye genelinde uzaktan çalışan yazılım, yapay zekâ ve marka stüdyosu. Web uygulamaları ve SaaS geliştirir, yapay zekâ entegrasyonu ve otomasyon kurar; işletmelere logo, menü, web sitesi ve sosyal medya içeriği hazırlar. Türkçe ve İngilizce çalışır. İletişim: murathandede@medatechai.com, WhatsApp +90 538 830 60 99 (https://wa.me/905388306099)
+> Yapay zekâ mühendisliği kökenli, Türkiye genelinde uzaktan çalışan yazılım, yapay zekâ ve marka stüdyosu. Web uygulamaları ve SaaS geliştirir, yapay zekâ entegrasyonu ve otomasyon kurar; işletmelere logo, menü, web sitesi ve sosyal medya içeriği hazırlar. Türkçe ve İngilizce çalışır. İletişim: murathandede@medatechai.com, WhatsApp: https://wa.me/905388306099
 
 ## Hizmetler
 - Yapay zekâ mühendisliği hizmetleri: yapay zekâ danışmanlığı, yapay zekâ entegrasyonu, AI agent ve kurumsal yapay zekâ ajanı geliştirme, LLM entegrasyonu, RAG asistanları, chatbot, Türkçe doğal dil işleme, bilgisayarlı görü, OCR ve belge işleme, sesli asistan, makine öğrenmesi ve tahmin, model eğitimi ve ince ayar, MLOps, kurum içi (on-premise) yapay zekâ.
